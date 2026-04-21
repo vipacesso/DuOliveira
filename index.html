@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* VIDEO FUNDO */
+.bg-video {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+/* OVERLAY ESCURO */
+.overlay {
+  background:rgba(0,0,0,0.6);
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+/* HERO */
+.title {
+  font-size:28px;
+  font-weight:bold;
+}
+
+.red {color:#ff0033;}
+
+.subtitle {
+  font-size:14px;
+  opacity:0.8;
+  margin-top:5px;
+}
+
+/* BOTÃO */
+.btn {
+  margin-top:20px;
+  padding:16px;
+  background:linear-gradient(45deg,#ff0033,#ff5f7a);
+  text-align:center;
+  border-radius:12px;
+  font-weight:bold;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+/* TIMER */
+.timer {
+  position:sticky;
+  bottom:0;
+  background:red;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+}
+
+/* NOTIFICAÇÃO */
+.notify {
+  position:fixed;
+  top:20px;
+  left:10px;
+  right:10px;
+  background:#111;
+  padding:10px;
+  border-radius:10px;
+  opacity:0;
+  transform:translateY(-20px);
+  transition:.3s;
+}
+
+.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* REVIEWS */
+.reviews {
+  margin-top:40px;
+}
+
+.review {
+  background:rgba(0,0,0,0.7);
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.stars {
+  color:gold;
+  margin-bottom:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO FUNDO -->
+<video class="bg-video" autoplay loop muted playsinline>
+  <source src="video.mp4.mov" type="video/mp4">
+</video>
+
+<!-- MUSICA FUNDO -->
+<audio autoplay loop>
+  <source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<!-- NOTIFICAÇÃO -->
+<div id="notify" class="notify"></div>
+
+<!-- CONTEÚDO -->
+<div class="overlay">
+
+  <div>
+    <div class="title">
+      CONTEÚDO <span class="red">PROIBIDO</span>
+    </div>
+
+    <div class="subtitle">
+      fotos + vídeos exclusivos 🔥
+    </div>
+
+    <div class="btn" onclick="buy()">
+      🔥 ASSINAR AGORA
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      Mano... não esperava isso 😳🔥
+    </div>
+
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      Melhor conteúdo que já vi aqui
+    </div>
+
+    <div class="review">
+      <div class="stars">★★★★☆</div>
+      Vale muito a pena pelo preço
+    </div>
+
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      Assinei e não me arrependo kkkk
+    </div>
+  </div>
+
+</div>
+
+<!-- TIMER -->
+<div class="timer">
+  Oferta acaba em <span id="t">10:00</span>
+</div>
+
+<script>
+
+/* NOTIFICAÇÃO */
+const nomes = ["Lucas","Rafael","Pedro","João","Tiago","Henrique","Wesley","Joel","Eduardo","Gustavo","Mateus", "Ap Evandro Leal", "Daniel Leal", "Silas Furtado"];
+
+setInterval(()=>{
+  const el = document.getElementById("notify");
+  const n = nomes[Math.floor(Math.random()*nomes.length)];
+
+  el.innerHTML = `✅ <strong>${n}</strong> acabou de garantir o acesso vip`;
+  el.classList.add("show");
+
+  setTimeout(()=>el.classList.remove("show"), 3000);
+}, 4000);
+
+/* TIMER */
+let tempo = 600;
+
+setInterval(()=>{
+  let m = Math.floor(tempo/60);
+  let s = tempo%60;
+
+  document.getElementById("t").innerText =
+    `${m}:${s<10?"0":""}${s}`;
+
+  tempo--;
+},1000);
+
+/* BOTÃO */
+function buy(){
+  window.location.href = "https://t.me/seubot";
+}
+
+</script>
+
+</body>
+</html>

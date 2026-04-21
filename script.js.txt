@@ -1,0 +1,26 @@
+document.querySelector(".btn").addEventListener("click", function() {
+  window.location.href = "https://t.me/seubot";
+});
+
+function addImage(src) {
+  const msg = document.createElement("div");
+  msg.className = "msg bot";
+
+  const img = document.createElement("img");
+  img.src = src;
+
+  msg.appendChild(img);
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+setTimeout(() => {
+  typingEffect(() => addMessage("olha isso aqui... só pra você 😈"));
+}, 5500);
+
+setTimeout(() => {
+  addImage("foto1.jpg");
+}, 7000);
+lock.innerHTML = `
+  🔒 Conteúdo exclusivo bloqueado <br><br>
+  Assine para ver fotos + vídeos + acesso privado 😈
+`;
